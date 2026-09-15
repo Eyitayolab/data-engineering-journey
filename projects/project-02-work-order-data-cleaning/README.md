@@ -63,6 +63,48 @@ The LiftFlow work order dataset contained messy, inconsistent data that needed t
 | Missing CompletionDate | Preserved | Valid for open work orders (Status = "open"/"in progress") |
 | Negative hours | Flagged but retained | Allows data quality review before deletion decision |
 
+## Data Cleaning Workflow
+
+```text
+                EXTRACT
+                    │
+                    ▼
+       liftflow_work_orders_messy.csv
+                    │
+                    ▼
+              load_data()
+                    │
+────────────────────────────────────
+              TRANSFORM
+────────────────────────────────────
+                    │
+                    ▼
+          remove_duplicates()
+                    │
+                    ▼
+          clean_text_fields()
+                    │
+                    ▼
+            convert_dates()
+                    │
+                    ▼
+           convert_numeric()
+                    │
+────────────────────────────────────
+               VALIDATE
+────────────────────────────────────
+                    │
+                    ▼
+            validate_data()
+                    │
+────────────────────────────────────
+                 LOAD
+────────────────────────────────────
+                    │
+                    ▼
+     liftflow_work_orders_clean.csv
+```
+
 ## Tools Used
 
 - **Python 3.14** — Programming language
