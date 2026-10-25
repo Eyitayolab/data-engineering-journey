@@ -1,3 +1,15 @@
 scratch.py
 tests/
 .DS_Store
+
+# PostgreSQL credentials
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+.venv_backup/
+
+# Python cache
+__pycache__/
