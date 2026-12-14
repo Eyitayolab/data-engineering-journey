@@ -1,15 +1,23 @@
+# Personal practice files
 scratch.py
-tests/
+
+# macOS system files
 .DS_Store
 
-# PostgreSQL credentials
+# Database credentials and environment variables
 .env
 .env.*
 !.env.example
+.pgpass
 
 # Python virtual environments
 .venv/
 .venv_backup/
 
-# Python cache
+# Python cache and temporary files
 __pycache__/
+.pytest_cache/
+*.pyc
+
+# Pipeline execution logs
+*.log
